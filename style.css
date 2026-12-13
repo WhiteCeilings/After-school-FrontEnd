@@ -55,3 +55,99 @@ h1, h2, h3, p {
     color: #d1d5db;
     font-size: 14px;
 }
+
+/* =========================
+   BUTTONS
+========================== */
+.btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* a disabled button is faded and shows a "not allowed" cursor */
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* cart button in the header */
+.btn-secondary {
+    background-color: white;
+    color: #1e3a5f;
+}
+
+/* number of items next to "View cart" */
+.cart-count {
+    background-color: #f59e0b;
+    color: #1e3a5f;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+/* white box used for the controls bar */
+.card {
+    background-color: white;
+    color: #1f2937;
+    border-radius: 12px;
+}
+
+/* main part of the page, centred */
+.app-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 18px;
+}
+
+.section-label {
+    color: #d1d5db;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin: 4px 0;
+}
+
+.section-subtitle {
+    color: #d1d5db;
+}
+
+/* SORT BAR */
+.controls {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field-label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+select {
+    font-family: inherit;
+    font-size: 16px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}

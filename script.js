@@ -3,7 +3,7 @@ const { createApp } = Vue;
 createApp({
     data() {
         return {
-            sitename: "After School Classes",
+            sitename: "After Skool Club",
             serverUrl: "",
             lessons: [],
             teachers: [],
@@ -19,7 +19,18 @@ createApp({
             teacherIds: null,         // null = show everything
             sortAttribute: "subject",
             sortOrder: "asc",
-            order: { name: "", phone: "" }
+            order: { name: "", phone: "", email: "" , yeargroup: "year 7"},
         };
     },
     }).mount("#app");
+
+    methods: {
+    // switches between the lessons page and the cart page
+    toggleCart() {
+        if (this.displayCart) {
+            this.displayCart = false;
+        } else {
+            this.displayCart = true;
+        }
+    }
+}
