@@ -41,6 +41,10 @@
             </div>
         </header>
         <main class="app-main">
+            
+            <!-- order confirmed / something went wrong -->
+            <p v-if="orderMessage" class="message message-success"><i class="fa fa-check-circle"></i> {{ orderMessage }}</p>
+            <p v-if="serverMessage" class="message message-error"><i class="fa fa-exclamation-circle"></i> {{ serverMessage }}</p>
 
             <!-- LESSONS PAGE -->
             <section v-if="!displayCart">
