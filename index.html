@@ -39,69 +39,69 @@
                     </span>
                 </button>
             </div>
-            <main class="app-main">
         </header>
+        <main class="app-main">
 
-        <!-- LESSONS PAGE -->
-        <section v-if="!displayCart">
+            <!-- LESSONS PAGE -->
+            <section v-if="!displayCart">
 
-            <!-- Page heading -->
-            <div class="section-heading">
-                <div>
-                    <p class="section-label">EXPLORE CLASSES</p>
-                    <h2 class="section-title">Find your next lesson</h2>
-                    <p class="section-subtitle">Choose a subject and reserve a space for after school.</p>
+                <!-- Page heading -->
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">EXPLORE CLASSES</p>
+                        <h2 class="section-title">Find your next lesson</h2>
+                        <p class="section-subtitle">Choose a subject and reserve a space for after school.</p>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Sorting -->
-            <div class="card controls">
-                <label>
-                    <span class="field-label">Sort by</span>
-                    <select v-model="sortAttribute">
-                        <option value="location">location</option>
-                        <option value="subject">Subject</option>
-                        <option value="price">Price</option>
-                        <option value="spaces">Spaces</option>
-                    </select>
-                </label>
+                <!-- Sorting -->
+                <div class="card controls">
+                    <label>
+                        <span class="field-label">Sort by</span>
+                        <select v-model="sortAttribute">
+                            <option value="location">location</option>
+                            <option value="subject">Subject</option>
+                            <option value="price">Price</option>
+                            <option value="spaces">Spaces</option>
+                        </select>
+                    </label>
 
-                <label>
-                    <span class="field-label">Order</span>
-                    <select v-model="sortOrder">
-                        <option value="asc">Ascending</option>
-                        <option value="desc">Descending</option>
-                    </select>
-                </label>
-            </div>
-            <!-- shown while the lessons are loading -->
-            <div v-if="loading" class="card status-card">
-                <i class="fa fa-spinner fa-spin"></i>
-                <p>Loading lessons. A sleeping server may take a minute to start.</p>
-            </div>
+                    <label>
+                        <span class="field-label">Order</span>
+                        <select v-model="sortOrder">
+                            <option value="asc">Ascending</option>
+                            <option value="desc">Descending</option>
+                        </select>
+                    </label>
+                </div>
+                <!-- shown while the lessons are loading -->
+                <div v-if="loading" class="card status-card">
+                    <i class="fa fa-spinner fa-spin"></i>
+                    <p>Loading lessons. A sleeping server may take a minute to start.</p>
+                </div>
 
-            <!-- one card for every lesson (v-for) -->
-            <div v-else class="lesson-grid">
-                <article v-for="lesson in sortedLessons" v-bind:key="lesson._id" class="card lesson-card">
-                    <div class="lesson-card-top">
-                        <img v-bind:src="serverUrl + '/images/' + lesson.image" v-bind:alt="lesson.subject"
-                            class="lesson-card-img">
-                        <span class="lesson-card-price">£{{ lesson.price }}</span>
-                    </div>
-                    <div class="lesson-card-body">
-                        <h3 class="lesson-card-title">{{ lesson.subject }}</h3>
-                        <p class="lesson-card-location"><i class="fa fa-map-marker"></i> {{ lesson.location }}
-                        </p>
-                        <div class="lesson-card-footer">
-                            <span class="lesson-card-spaces"><i class="fa fa-users"></i> {{ lesson.spaces }}
-                                spaces left</span>
+                <!-- one card for every lesson (v-for) -->
+                <div v-else class="lesson-grid">
+                    <article v-for="lesson in sortedLessons" v-bind:key="lesson._id" class="card lesson-card">
+                        <div class="lesson-card-top">
+                            <img v-bind:src="serverUrl + '/images/' + lesson.image" v-bind:alt="lesson.subject"
+                                class="lesson-card-img">
+                            <span class="lesson-card-price">£{{ lesson.price }}</span>
                         </div>
-                    </div>
-                </article>
-            </div>
+                        <div class="lesson-card-body">
+                            <h3 class="lesson-card-title">{{ lesson.subject }}</h3>
+                            <p class="lesson-card-location"><i class="fa fa-map-marker"></i> {{ lesson.location }}
+                            </p>
+                            <div class="lesson-card-footer">
+                                <span class="lesson-card-spaces"><i class="fa fa-users"></i> {{ lesson.spaces }}
+                                    spaces left</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
 
-        </section>
+            </section>
         </main>
     </div>
 </body>
