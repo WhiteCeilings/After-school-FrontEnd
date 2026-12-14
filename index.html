@@ -140,6 +140,50 @@
                             </button>
                         </article>
                         <p class="cart-total">Total: £{{ cartTotal }}</p>
+
+                    <!-- checkout box -->
+                    <div class="card checkout-card">
+                        <h3>Checkout</h3>
+
+                        <!-- Name (letters only) -->
+                        <label>
+                            <span class="field-label">Name</span>
+                            <input v-model="order.name" placeholder="Letters only" v-bind:disabled="submitting">
+                            <small v-if="order.name !== '' && !nameIsValid" class="field-error">Use letters and spaces only.</small>
+                        </label>
+
+                        <!-- Phone (numbers only) -->
+                        <label>
+                            <span class="field-label">Phone</span>
+                            <input v-model="order.phone" type="tel" placeholder="Numbers only" v-bind:disabled="submitting">
+                            <small v-if="order.phone !== '' && !phoneIsValid" class="field-error">Use numbers only.</small>
+                        </label>
+
+                        <!-- Year group -->
+                        <label>
+                            <span class="field-label">Year group</span>
+                            <select v-model="order.yeargroup" v-bind:disabled="submitting">
+                                <option>Year 7</option>
+                                <option>Year 8</option>
+                                <option>Year 9</option>
+                                <option>Year 10</option>
+                                <option>Year 11</option>
+                                <option>Year 12</option>
+                                <option>Year 13</option>
+                            </select>
+                        </label>
+
+                        <!-- Checkout: always visible, only enabled when the name and phone are valid -->
+                        <button class="btn btn-primary btn-block" v-on:click="checkout" v-bind:disabled="!canCheckout || submitting">
+                            <span v-if="submitting"><i class="fa fa-spinner fa-spin"></i> Submitting...</span>
+                            <span v-else><i class="fa fa-lock"></i> Checkout</span>
+                        </button>
+                    </div>
+
+            <!-- order confirmed / something went wrong -->
+            <p v-if="orderMessage" class="message message-success"><i class="fa fa-check-circle"></i> {{ orderMessage }}</p>
+            <p v-if="serverMessage" class="message message-error"><i class="fa fa-exclamation-circle"></i> {{ serverMessage }}</p>
+
                     </div>
                 </div>
             </section>
