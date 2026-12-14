@@ -61,6 +61,15 @@
                         <input v-model="searchText" v-on:input="searchLessons" type="search"
                             placeholder="Subject, location, price or spaces">
                     </label>
+                    <label>
+                        <span class="field-label">Teacher</span>
+                        <select v-model="selectedTeacher" v-on:change="loadTeacherLessons">
+                            <option value="">All teachers</option>
+                            <option v-for="teacher in teachers" v-bind:key="teacher._id" v-bind:value="teacher._id">
+                                {{ teacher.firstName }} {{ teacher.lastName }}
+                            </option>
+                        </select>
+                    </label>
 
 
                     <label>

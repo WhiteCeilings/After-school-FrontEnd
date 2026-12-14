@@ -25,15 +25,29 @@ createApp({
     // runs once when the app starts
     created() {
         this.loadLessons();
+        this.loadTeachers();
     },
 
     computed: {
         // the lessons sorted by the chosen attribute and order
         sortedLessons() {
+            // keep only the lessons that match the search and the teacher
             let visible = [];
             for (let i = 0; i < this.lessons.length; i++) {
-                if (this.searchIds === null || this.searchIds.includes(this.lessons[i]._id)) {
-                    visible.push(this.lessons[i]);
+                let lesson = this.lessons[i];
+
+                let matchesSearch = true;
+                if (this.searchIds !== null) {
+                    matchesSearch = this.searchIds.includes(lesson._id);
+                }
+
+                let matchesTeacher = true;
+                if (this.teacherIds !== null) {
+                    matchesTeacher = this.teacherIds.includes(lesson._id);
+                }
+
+                if (matchesSearch && matchesTeacher) {
+                    visible.push(lesson);
                 }
             }
             let attribute = this.sortAttribute;
@@ -127,6 +141,36 @@ createApp({
                 this.searchIds = ids;
             } catch (error) {
                 console.log("Search failed");
+            }
+        },
+
+        // GET /teachers - fills the teacher dropdown
+        async loadTeachers() {
+            try {
+                let response = await fetch(this.serverUrl + "/teachers");
+                this.teachers = await response.json();
+            } catch (error) {
+                console.log("Could not load teachers");
+            }
+        },
+
+        // GET /teachers/:id/lessons - keeps the ids of the lessons that teacher teaches
+        async loadTeacherLessons() {
+            if (this.selectedTeacher === "") {
+                this.teacherIds = null;
+                return;
+            }
+            try {
+                let response = await fetch(this.serverUrl + "/teachers/" + this.selectedTeacher + "/lessons");
+                let results = await response.json();
+
+                let ids = [];
+                for (let i = 0; i < results.length; i++) {
+                    ids.push(results[i]._id);
+                }
+                this.teacherIds = ids;
+            } catch (error) {
+                console.log("Could not load the teacher's lessons");
             }
         },
 
