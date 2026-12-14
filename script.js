@@ -30,7 +30,12 @@ createApp({
     computed: {
         // the lessons sorted by the chosen attribute and order
         sortedLessons() {
-            let visible = this.lessons.slice(); // copy so the original list is not changed
+            let visible = [];
+            for (let i = 0; i < this.lessons.length; i++) {
+                if (this.searchIds === null || this.searchIds.includes(this.lessons[i]._id)) {
+                    visible.push(this.lessons[i]);
+                }
+            }
             let attribute = this.sortAttribute;
             let order = this.sortOrder;
 
@@ -103,6 +108,26 @@ createApp({
                 this.serverMessage = "Could not load lessons. Please try again.";
             }
             this.loading = false;
+        },
+
+        // GET /search - asks the server which lessons match, and keeps their ids
+        async searchLessons() {
+            if (this.searchText === "") {
+                this.searchIds = null;
+                return;
+            }
+            try {
+                let response = await fetch(this.serverUrl + "/search?q=" + this.searchText);
+                let results = await response.json();
+
+                let ids = [];
+                for (let i = 0; i < results.length; i++) {
+                    ids.push(results[i]._id);
+                }
+                this.searchIds = ids;
+            } catch (error) {
+                console.log("Search failed");
+            }
         },
 
         // PUT /lessons/:id - saves the lesson's new number of spaces on the server
