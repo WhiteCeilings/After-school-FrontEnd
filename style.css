@@ -342,3 +342,39 @@ input {
     background-color: #fee2e2;
     color: #b91c1c;
 }
+/* small picture in each cart row */
+.cart-item-img {
+    width: 140px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* "Total (2 spaces)   £190" row */
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.checkout-note {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* footer */
+.site-footer {
+    text-align: center;
+    color: #6b7280;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* tablets and phones: checkout box goes under the cart */
+@media (max-width: 800px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}

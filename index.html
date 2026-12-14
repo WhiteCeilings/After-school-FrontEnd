@@ -115,79 +115,97 @@
             </section>
 
             <!-- CART PAGE -->
-            <section v-else>
-                <div class="section-heading">
-                    <div>
-                        <p class="section-label">YOUR BOOKING</p>
-                        <h2 class="section-title">Review your cart</h2>
-                        <p class="section-subtitle">Check your lessons before entering your details.</p>
+                <section v-else>
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">YOUR BOOKING</p>
+                            <h2 class="section-title">Review your cart</h2>
+                            <p class="section-subtitle">Check your lessons before entering your details.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cart-layout">
-                    <!-- one row for every lesson in the cart -->
-                    <div class="cart-list">
-                        <article v-for="lesson in cartLessons" v-bind:key="lesson._id" class="card cart-item">
-                            <div class="cart-item-details">
-                                <h3>{{ lesson.subject }}</h3>
-                                <p><i class="fa fa-map-marker"></i> {{ lesson.location }}</p>
-                                <p>£{{ lesson.price }} per space</p>
-                                <strong>Quantity: {{ countInCart(lesson._id) }}</strong>
+                    <div class="cart-layout">
+
+                        <!-- LEFT: one row for every lesson in the cart -->
+                        <div class="cart-list">
+                            <article v-for="lesson in cartLessons" v-bind:key="lesson._id" class="card cart-item">
+                                <img v-bind:src="serverUrl + '/images/' + lesson.image" v-bind:alt="lesson.subject"
+                                    class="cart-item-img">
+                                <div class="cart-item-details">
+                                    <h3>{{ lesson.subject }}</h3>
+                                    <p><i class="fa fa-map-marker"></i> {{ lesson.location }}</p>
+                                    <p>£{{ lesson.price }} per space</p>
+                                    <strong>Quantity: {{ countInCart(lesson._id) }}</strong>
+                                </div>
+                                <button class="btn btn-danger" v-on:click="removeFromCart(lesson)"
+                                    v-bind:disabled="submitting">
+                                    <i class="fa fa-trash"></i> Remove one
+                                </button>
+                            </article>
+                        </div>
+
+                        <!-- RIGHT: checkout box -->
+                        <div class="card checkout-card">
+                            <h3>Checkout</h3>
+
+                            <!-- total price -->
+                            <div class="checkout-total">
+                                <span>
+                                    Total ({{ cart.length }}
+                                    <span v-if="cart.length === 1">space</span>
+                                    <span v-else>spaces</span>)
+                                </span>
+                                <strong>£{{ cartTotal }}</strong>
                             </div>
-                            <button class="btn btn-danger" v-on:click="removeFromCart(lesson)"
-                                v-bind:disabled="submitting">
-                                <i class="fa fa-trash"></i> Remove one
+
+                            <!-- Name (letters only) -->
+                            <label>
+                                <span class="field-label">Name</span>
+                                <input v-model="order.name" placeholder="Letters only" v-bind:disabled="submitting">
+                                <small v-if="order.name !== '' && !nameIsValid" class="field-error">Use letters and
+                                    spaces only.</small>
+                            </label>
+
+                            <!-- Phone (numbers only) -->
+                            <label>
+                                <span class="field-label">Phone</span>
+                                <input v-model="order.phone" type="tel" placeholder="Numbers only"
+                                    v-bind:disabled="submitting">
+                                <small v-if="order.phone !== '' && !phoneIsValid" class="field-error">Use numbers
+                                    only.</small>
+                            </label>
+
+                            <!-- Year group -->
+                            <label>
+                                <span class="field-label">Year group</span>
+                                <select v-model="order.yeargroup" v-bind:disabled="submitting">
+                                    <option>Year 7</option>
+                                    <option>Year 8</option>
+                                    <option>Year 9</option>
+                                    <option>Year 10</option>
+                                    <option>Year 11</option>
+                                    <option>Year 12</option>
+                                    <option>Year 13</option>
+                                </select>
+                            </label>
+
+                            <!-- Checkout: always visible, only enabled when the name and phone are valid -->
+                            <button class="btn btn-primary btn-block" v-on:click="checkout"
+                                v-bind:disabled="!canCheckout || submitting">
+                                <span v-if="submitting"><i class="fa fa-spinner fa-spin"></i> Submitting...</span>
+                                <span v-else><i class="fa fa-lock"></i> Checkout</span>
                             </button>
-                        </article>
-                        <p class="cart-total">Total: £{{ cartTotal }}</p>
-
-                    <!-- checkout box -->
-                    <div class="card checkout-card">
-                        <h3>Checkout</h3>
-
-                        <!-- Name (letters only) -->
-                        <label>
-                            <span class="field-label">Name</span>
-                            <input v-model="order.name" placeholder="Letters only" v-bind:disabled="submitting">
-                            <small v-if="order.name !== '' && !nameIsValid" class="field-error">Use letters and spaces only.</small>
-                        </label>
-
-                        <!-- Phone (numbers only) -->
-                        <label>
-                            <span class="field-label">Phone</span>
-                            <input v-model="order.phone" type="tel" placeholder="Numbers only" v-bind:disabled="submitting">
-                            <small v-if="order.phone !== '' && !phoneIsValid" class="field-error">Use numbers only.</small>
-                        </label>
-
-                        <!-- Year group -->
-                        <label>
-                            <span class="field-label">Year group</span>
-                            <select v-model="order.yeargroup" v-bind:disabled="submitting">
-                                <option>Year 7</option>
-                                <option>Year 8</option>
-                                <option>Year 9</option>
-                                <option>Year 10</option>
-                                <option>Year 11</option>
-                                <option>Year 12</option>
-                                <option>Year 13</option>
-                            </select>
-                        </label>
-
-                        <!-- Checkout: always visible, only enabled when the name and phone are valid -->
-                        <button class="btn btn-primary btn-block" v-on:click="checkout" v-bind:disabled="!canCheckout || submitting">
-                            <span v-if="submitting"><i class="fa fa-spinner fa-spin"></i> Submitting...</span>
-                            <span v-else><i class="fa fa-lock"></i> Checkout</span>
-                        </button>
+                            <p class="checkout-note">Your order is only sent when you select Checkout.</p>
+                        </div>
                     </div>
+                </section>
 
-            <!-- order confirmed / something went wrong -->
-            <p v-if="orderMessage" class="message message-success"><i class="fa fa-check-circle"></i> {{ orderMessage }}</p>
-            <p v-if="serverMessage" class="message message-error"><i class="fa fa-exclamation-circle"></i> {{ serverMessage }}</p>
-
-                    </div>
-                </div>
-            </section>
         </main>
+                <!-- footer -->
+        <footer class="site-footer">
+            <p>After Skool Club · CST3144 coursework project</p>
+        </footer>
+
     </div>
 </body>
 
