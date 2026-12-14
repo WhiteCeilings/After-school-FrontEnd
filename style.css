@@ -291,11 +291,6 @@ select {
     color: #6b7280;
     margin: 4px 0;
 }
-
-.cart-total {
-    font-size: 20px;
-    font-weight: bold;
-}/* text boxes in the checkout form */
 input {
     font-family: inherit;
     font-size: 16px;
