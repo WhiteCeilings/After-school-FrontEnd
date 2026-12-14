@@ -113,6 +113,36 @@
 
 
             </section>
+
+            <!-- CART PAGE -->
+            <section v-else>
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR BOOKING</p>
+                        <h2 class="section-title">Review your cart</h2>
+                        <p class="section-subtitle">Check your lessons before entering your details.</p>
+                    </div>
+                </div>
+
+                <div class="cart-layout">
+                    <!-- one row for every lesson in the cart -->
+                    <div class="cart-list">
+                        <article v-for="lesson in cartLessons" v-bind:key="lesson._id" class="card cart-item">
+                            <div class="cart-item-details">
+                                <h3>{{ lesson.subject }}</h3>
+                                <p><i class="fa fa-map-marker"></i> {{ lesson.location }}</p>
+                                <p>£{{ lesson.price }} per space</p>
+                                <strong>Quantity: {{ countInCart(lesson._id) }}</strong>
+                            </div>
+                            <button class="btn btn-danger" v-on:click="removeFromCart(lesson)"
+                                v-bind:disabled="submitting">
+                                <i class="fa fa-trash"></i> Remove one
+                            </button>
+                        </article>
+                        <p class="cart-total">Total: £{{ cartTotal }}</p>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 </body>

@@ -254,3 +254,45 @@ select {
     color: #b91c1c;
     font-weight: bold;
 }
+/* Add to cart and Checkout buttons */
+.btn-primary {
+    background-color: #f59e0b;
+    color: #1f2937;
+}
+
+/* Remove one button */
+.btn-danger {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* cart list on the left (2 parts), checkout box on the right (1 part) */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* details and Remove button in one row */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.cart-item-details {
+    flex: 1;   /* takes up the space left over in the row */
+}
+
+.cart-item-details p {
+    color: #6b7280;
+    margin: 4px 0;
+}
+
+.cart-total {
+    font-size: 20px;
+    font-weight: bold;
+}
