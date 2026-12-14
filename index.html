@@ -93,8 +93,19 @@
                             <p class="lesson-card-location"><i class="fa fa-map-marker"></i> {{ lesson.location }}
                             </p>
                             <div class="lesson-card-footer">
-                                <span class="lesson-card-spaces"><i class="fa fa-users"></i> {{ lesson.spaces }}
-                                    spaces left</span>
+                                <!-- spaces left (red when 1 or 0 are left) -->
+                                <span v-if="lesson.spaces <= 1" class="lesson-card-spaces spaces-low">
+                                    <i class="fa fa-users"></i> {{ lesson.spaces }} left
+                                </span>
+                                <span v-else class="lesson-card-spaces">
+                                    <i class="fa fa-users"></i> {{ lesson.spaces }} spaces left
+                                </span>
+
+                                <!-- Add to cart: always visible, disabled when there are no spaces -->
+                                <button class="btn btn-primary" v-on:click="addToCart(lesson)"
+                                    v-bind:disabled="!canAddToCart(lesson)">
+                                    <i class="fa fa-plus"></i> Add to cart
+                                </button>
                             </div>
                         </div>
                     </article>

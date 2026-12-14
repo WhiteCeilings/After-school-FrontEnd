@@ -62,7 +62,23 @@ createApp({
             }
             this.loading = false;
         },
+        // a lesson can be added if it has spaces left and we are not mid-checkout
+        canAddToCart(lesson) {
+            if (lesson.spaces > 0 && !this.submitting) {
+                return true;
+            } else {
+                return false;
+            }
+        },
 
+        // add one space: put the lesson's _id in the cart and take one space away
+        addToCart(lesson) {
+            if (this.canAddToCart(lesson)) {
+                this.cart.push(lesson._id);
+                lesson.spaces--;
+                this.orderMessage = "";
+            }
+        },
     // switches between the lessons page and the cart page
     toggleCart() {
         if (this.displayCart) {

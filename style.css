@@ -249,3 +249,8 @@ select {
     background-color: #1e3a5f;
     padding: 16px 24px;
 }
+/* red text when 1 or 0 spaces are left */
+.spaces-low {
+    color: #b91c1c;
+    font-weight: bold;
+}
